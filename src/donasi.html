@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donasi</title>
+    <link rel="icon" type="image/x-icon" href="/assets/Img/favicon.png">
+    <!-- TAILWIND LINK -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- TAILWIND COMMAND PROMPT -->
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+    <!-- BOXICONS LINK -->
+    <link rel="stylesheet" href="/assets/Boxicons v2.1.4/css/boxicons.min.css">
+    <!-- FANCYBOX LINK -->
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.css">
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.css">
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url(/assets/Poppins/Poppins-Regular.ttf);
+        }
+
+        :root {
+            --primary-color: #3ede88;
+            --secondary-color: #3ec9de;
+            --neutral-color: #f4f7f6;
+            --text-color: #676767;
+        }
+
+        .nav-link.show {
+            display: flex;
+            right: 0;
+            transition: all 0.3s ease-in-out;   
+        }
+
+        .card-donasi:hover .img-donasi {
+            scale: 1.1;
+            transition: all .3s ease;
+        }
+
+        .img-donasi {
+            width: 100%;
+            height: 13rem;
+            object-fit: cover;
+        }
+
+        .donasi-landing {
+            background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url(/assets/Img/Donasi/donasi-landing.jpg);
+            background-position: center;
+            background-size: cover;
+            height: 20rem;
+        }
+
+        .title-line {
+            position: relative;
+        }
+
+        .title-line::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .nav-a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            height: 1.5px;
+            width: 100%;
+            background-color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-a:hover {
+            color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            z-index: -1;
+            transform: scaleX(0);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button:focus::before,
+        .nav-button:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-button:hover {
+            color: var(--neutral-color);
+            transition: .5s ease;
+        }
+
+        .nav-button1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            z-index: -1;
+            transform: scaleX(1);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button1:focus::before,
+        .nav-button1:hover::before {
+            transform: scaleX(0);
+        }
+
+        .nav-button1:hover {
+            color: #000;
+            transition: .5s ease;
+        }
+
+        .icon-sosial:hover .sosial-icon {
+            transform: translateY(-20px);
+            transition: all .3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- HEADER SECTION -->
+    <nav class="flex justify-between py-4 px-20 items-center fixed top-0 left-0 right-0 bg-[var(--neutral-color)] z-10 max-[668px]:px-4">
+        <div class="flex items-center gap-2">
+            <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            <h1 class="text-4xl font-bold max-[880px]:text-2xl">Rumah Peduli</h1>
+        </div>
+
+        <ul class="nav-link flex gap-20 items-center max-[1320px]:absolute max-[1320px]:top-20 max-[1320px]:bg-[var(--text-color)] max-[1320px]:flex max-[1320px]:flex-col max-[1320px]:w-96 max-[1320px]:p-4 max-[1320px]:text-[var(--neutral-color)] max-[1320px]:h-dvh max-[1320px]:-right-96 max-[880px]:top-16 max-[425px]:w-60" id="nav-menu">
+            <div class="nav-link flex gap-10 items-center max-[1320px]:flex-col">
+                <li><a href="index.html" class="text-xl relative nav-a">Beranda</a></li>
+                <li><a href="#" class="text-xl relative nav-a">Donasi</a></li>
+                <li><a href="tentang_kami.html" class="text-xl relative nav-a">Tentang Kami</a></li>
+                <li><a href="galang_dana.html" class="text-xl relative nav-a">Galang Dana</a></li>
+            </div>
+            <div class="flex gap-5 items-center max-[390px]:gap-2">
+                <a href="login.html" class="px-4 py-2 border-2 border-[var(--secondary-color)] flex items-center gap-1 rounded-3xl relative nav-button z-[1] overflow-hidden">
+                    Masuk <i class='bx bxs-user'></i>
+                </a>
+                <a href="pengaturan.html">
+                    <i class='bx bxs-user-circle text-3xl text-[var(--primary-color)]'></i>
+                </a>
+            </div>
+        </ul>
+
+        <div class="hidden max-[1320px]:block">
+            <i class='bx bx-menu text-3xl' onclick="toggleMenu()"></i>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <section class="main-container">
+        <!-- LANDING PAGE SECTION -->
+        <section class="donasi-landing mt-20 flex flex-col items-center px-40 justify-center max-[710px]:px-10 max-[450px]:px-2 max-[890px]:mt-16">
+            <h1 class="text-8xl font-bold text-[var(--secondary-color)] max-[800px]:text-5xl">Donasi</h1>
+            <h3 class="text-2xl text-[var(--neutral-color)] text-center max-[800px]:text-xl">Mari Berdonasi, Selamatkan Hidup Mereka</h3>
+            <p class="text-[var(--neutral-color)] text-center max-[375px]:hidden">Setiap hari, ada ribuan orang yang sedang berjuang menghadapi musibah, penyakit, dan kesulitan ekonomi. Melalui platform ini, kamu bisa menjadi bagian dari solusi. Donasimu, sekecil apapun, bisa memberikan harapan dan perubahan nyata bagi mereka yang membutuhkan.</p>
+        </section>
+
+        <!-- DONASI SECTION -->
+        <section class="flex flex-col gap-10 px-20 py-20 justify-center max-[710px]:px-10 max-[450px]:px-2">
+            <div class="relative inline-block w-64">
+                <select name="" id="filterKategori" class="text-xl block appearance-none w-full bg-[var(--neutral-color)] shadow-sm px-4 py-2 pr-10 rounded-3xl">
+                    <i class='bx bx-chevron-down absolute top-0 right-0'></i>
+                    <option value="semua" class="text-xl">Kategori</option>
+                    <option value="umum" class="text-xl">Umum</option>
+                    <option value="pendidikan" class="text-xl">Pendidikan</option>
+                    <option value="medis" class="text-xl">Medis</option>
+                    <option value="bencana" class="text-xl">Bencana Alam</option>
+                    <option value="gizi" class="text-xl">Pangan dan Gizi</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgb(0, 0, 0);"><path d="M16.293 9.293 12 13.586 7.707 9.293l-1.414 1.414L12 16.414l5.707-5.707z"></path></svg>
+                </div>
+            </div>
+            <div class="grid grid-cols-4 place-items-center gap-10 max-[1250px]:grid-cols-3 max-[960px]:grid-cols-2 max-[610px]:grid-cols-1">
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="bencana">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam1.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Kebakaran Menghanguskan Banyak Bangunan</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Tegar Wijaya</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-red-500 text-[var(--neutral-color)] rounded-2xl">Alam</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp5.759.000</h1>
+                                    <h1>Rp25.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[20%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>1200 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">154 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="bencana">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam2.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Andika Toman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-red-500 text-[var(--neutral-color)] rounded-2xl">Alam</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp16.000.000</h1>
+                                    <h1>Rp29.985.600</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[58%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>20 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">104 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="bencana">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam3.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Longsor Terjang Desa, Saatnya Kita Peduli!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Abdul Roman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-red-500 text-[var(--neutral-color)] rounded-2xl">Alam</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>50.000</h1>
+                                    <h1>Rp6.300.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[10%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>3 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">100 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="bencana">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam4.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Tertimbun Longsor, Mari Selamatkan Harapan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Dika Anta</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-red-500 text-[var(--neutral-color)] rounded-2xl">Alam</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp2.000.000</h1>
+                                    <h1>Rp7.561.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[40%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>546 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">50 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="bencana">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam5.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Gempa Hancurkan Banyak Rumah, Ayo Bantu Mereka!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Aneka Dero</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-red-500 text-[var(--neutral-color)] rounded-2xl">Alam</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp4.560.000</h1>
+                                    <h1>Rp8.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[58%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>890 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">23 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis1.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Butuh Biaya Operasi, Selamatkan Nyawa Mereka!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Deni Asep</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp3.400.000</h1>
+                                    <h1>Rp5.555.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[60%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>670 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">20 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis2.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Lansia Sakit Kritis, Uluranmu Sangat Berarti!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Hermansyah</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp2.349.000</h1>
+                                    <h1>Rp10.500.900</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[25%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>381 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">48 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis3.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Penyandang Disabilitas Hidup Lebih Layak!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Dermano</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp394.000</h1>
+                                    <h1>Rp2.581.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[20%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>10 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">15 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis4.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Adik Kecil Ini Sembuh dari Tumor Ganas di Mata!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Dani Hery</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp3.459.000</h1>
+                                    <h1>Rp10.999.999</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[38%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>51 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">12 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis5.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Pak Abdul Pulih dari Cedera Parah</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Abdul Zaki</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp1.549.000</h1>
+                                    <h1>Rp5.678.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[10%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>275 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">56 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis6.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Wajah Kakek Terluka Parah, Ayo Bantu Pengobatannya!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Aman Hansip</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>1.400.000</h1>
+                                    <h1>Rp2.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[58%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>5 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">24 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis7.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Anak Ini Butuh Operasi Tulang, Bantuanmu Sangat Dibutuhkan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Delman Naki</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp2.569.300</h1>
+                                    <h1>Rp5.610.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[59%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>81 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">43 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis8.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bayi Lahir Prematur, Mari Bantu Hidupnya Bertahan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Henri Somat</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp3.100.000</h1>
+                                    <h1>Rp5.564.900</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[60%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>87 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">31 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis9.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Dua Buah Hati Ini Sedang Berjuang, Ulurkan Tanganmu!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Desita Kimi</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp610.000</h1>
+                                    <h1>Rp1.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[63%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>12 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">10 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis10.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bayi Baru Lahir Butuh ICU, Bantu Ia Tetap Hidup!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Hakim Henry</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp2.348.000</h1>
+                                    <h1>Rp4.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[57%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>99 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">15 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis11.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Bayi Ini Jalani Hari Pertamanya dengan Harapan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Heroman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp367.000</h1>
+                                    <h1>Rp1.371.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[10%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>56 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">14 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis12.webp" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Adik Ini Sembuh dari Bibir Sumbing dan Terus Tersenyum!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Rudiman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp2.385.000</h1>
+                                    <h1>Rp2.500.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[97%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>231 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">3 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="medis">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/medis13.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Mata Adik Ini Terluka Parah, Mari Bantu Biaya Operasinya!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Detamin</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-orange-400 text-[var(--neutral-color)] rounded-2xl">Medis</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp1.315.000</h1>
+                                    <h1>Rp4.111.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[25%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>1200 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">54 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum1.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Uluran Tangan untuk Zamalik dan Komunitas Terdampak</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Zamalik Saman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp800.000</h1>
+                                    <h1>Rp900.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[90%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>354 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">14 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum2.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bapak Penjual Sayur Ini Terjatuh, Mari Bantu Pemulihannya!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Suditora</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp1.700.000</h1>
+                                    <h1>Rp2.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[80%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>12 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">4 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum3.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Anak-Anak Pengungsian Butuh Perlengkapan dan Harapan Baru!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Deteza</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp200.000</h1>
+                                    <h1>Rp1.381.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[11%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>2 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">33 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum4.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Bapak Ini Dapatkan Tempat Tinggal dan Kehidupan Layak!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Samanham</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp210.000</h1>
+                                    <h1>Rp2.790.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[10%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>1 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">75 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum5.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Pedagang Ini Butuh Bantuan untuk Bertahan Hidup!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Sarap Pansi</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp300.000</h1>
+                                    <h1>Rp500.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[80%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>23 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">21 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum6.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Dukung Sudirman dan Keluarga Bertahan di Tengah Kesulitan</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Sudirman Herman</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp350.000</h1>
+                                    <h1>Rp1.500.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[30%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>578 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">154 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="umum">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/umum7.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Penjual Balon Terjatuh, Ayo Bantu Biaya Pengobatannya!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Tarno Islai</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--secondary-color)] text-[var(--neutral-color)] rounded-2xl">Umum</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp350.000</h1>
+                                    <h1>Rp400.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[95%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>3 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">1 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="gizi">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pangan1.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Salurkan Paket Pangan untuk Saudara Kita yang Membutuhkan!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Mailani</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--primary-color)] text-[var(--neutral-color)] rounded-2xl">Pangan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp1.391.000</h1>
+                                    <h1>Rp2.500.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[50%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>12 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">50 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="gizi">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pangan2.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold"> Bantu Makanan untuk Warga Terdampak!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Sumanti</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--primary-color)] text-[var(--neutral-color)] rounded-2xl">Pangan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp3.000.000</h1>
+                                    <h1>Rp9.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[30%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>125 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">90 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="gizi">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pangan3.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Nenek Ini Tetap Bertahan Lewat Paket Sembako Harian!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Trigana Putra</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-[var(--primary-color)] text-[var(--neutral-color)] rounded-2xl">Pangan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp320.000</h1>
+                                    <h1>Rp5.421.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[10%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>22 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">84 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="pendidikan">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pendidikan1.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Bantu Fasilitas Belajar Anak-Anak, Agar Semangat!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Samuel</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-yellow-400 text-[var(--neutral-color)] rounded-2xl">Pendidikan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp8.000.000</h1>
+                                    <h1>Rp12.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[80%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>500 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">41 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="pendidikan">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pendidikan2.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Dukung Pendidikan Sekolah Tanpa Kursi dan Meja!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Herman Suam</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-yellow-400 text-[var(--neutral-color)] rounded-2xl">Pendidikan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp5.300.000</h1>
+                                    <h1>Rp6.000.000</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[95%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>121 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">4 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="bg-[var(--neutral-color)] shadow-md w-full rounded-3xl flex flex-col card-donasi overflow-hidden card" data-kategori="pendidikan">
+                    <a href="detail_donasi.html">
+                        <div>
+                            <img src="/assets/Img/Donasi/pendidikan3.jpg" alt="" class="rounded-t-3xl img-donasi">
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h1 class="text-lg font-semibold">Kita Bangun Ruang Kelas Layak untuk Anak-Anak Papua!</h1>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-2 items-center">
+                                    <i class='bx bxs-user text-[var(--secondary-color)]'></i>
+                                    <span class="text-[var(--secondary-color)]">Malika</span>
+                                </div>
+                                <div>
+                                    <a href="" class="py-1 px-2 bg-yellow-400 text-[var(--neutral-color)] rounded-2xl">Pendidikan</a>
+                                </div>
+                            </div>
+                            <div class="flex flex-col">
+                                <div class="flex justify-between items-center">
+                                    <h1>Rp9.000.000</h1>
+                                    <h1>Rp12.900.999</h1>
+                                </div>
+                                <div class="flex bg-[var(--text-color)] w-full h-2 rounded-2xl">
+                                    <div class="bg-[var(--secondary-color)] w-[80%] h-2 rounded-2xl">
+    
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <i class="bx bxs-group"></i>
+                                    <span>895 Donatur</span>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--secondary-color)]">33 Hari Lagi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+
+
+    <!-- FOOTER SECTION -->
+    <footer class="mt-20 bg-[var(--neutral-color)] px-20 py-10 flex justify-around items-center max-[1040px]:px-4 max-[1040px]:py-2 max-[914px]:flex-col max-[914px]:gap-4 max-[914px]:items-center max-[370px]:px-0">
+        <div class="flex-col gap-2 w-96 max-[914px]:w-full max-[914px]:text-center">
+            <div class="flex items-center gap-2 max-[914px]:justify-center">
+                <h1 class="text-5xl font-bold max-[1173px]:text-3xl">Rumah Peduli</h1>
+                <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            </div>
+        </div>
+        <ul class="flex items-center gap-8 max-[1173px]:gap-4">
+            <li><a href="index.html" class="text-xl relative nav-a max-[1180px]:text-sm">Beranda</a></li>
+            <li><a href="#" class="text-xl relative nav-a max-[1180px]:text-sm">Donasi</a></li>
+            <li><a href="tentang_kami.html" class="text-xl relative nav-a max-[1180px]:text-sm">Tentang Kami</a></li>
+            <li><a href="galang_dana.html" class="text-xl relative nav-a max-[1180px]:text-sm">Galang Dana</a></li>
+        </ul>
+        <div class="flex gap-4 items-center">
+            <a href="https://www.instagram.com/" class="icon-sosial"><i class='bx bxl-instagram-alt text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.linkedin.com/" class="icon-sosial"><i class='bx bxl-linkedin-square text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.youtube.com/" class="icon-sosial"><i class='bx bxl-youtube text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.tiktok.com/id-ID/" class="icon-sosial"><i class='bx bxl-tiktok text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- FANCYBOX LINK -->
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.umd.js"></script>
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.umd.js"></script>
+    <!-- JAVASCRIPT LINK -->
+    <script src="/src/js/script.js"></script>
+</body>
+</html>

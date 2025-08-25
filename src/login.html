@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Rumah Donasi</title>
+    <link rel="icon" type="image/x-icon" href="/assets/Img/favicon.png">
+    <!-- TAILWIND LINK -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- TAILWIND COMMAND PROMPT -->
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+    <!-- BOXICONS LINK -->
+    <link rel="stylesheet" href="/assets/Boxicons v2.1.4/css/boxicons.min.css">
+    <!-- FANCYBOX LINK -->
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.css">
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.css">
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url(/assets/Poppins/Poppins-Regular.ttf);
+        }
+
+        :root {
+            --primary-color: #3ede88;
+            --secondary-color: #3ec9de;
+            --neutral-color: #f4f7f6;
+            --text-color: #676767;
+        }
+
+        .line-login2::after {
+            content: '';
+            position: absolute;
+            width: 45%;
+            background-color: var(--text-color);
+            left: 0;
+            top: 50%;
+            height: 1px;
+        }
+
+        .line-login2::before {
+            content: '';
+            position: absolute;
+            width: 45%;
+            background-color: var(--text-color);
+            right: 0;
+            top: 50%;
+            height: 1px;
+        }
+
+        @media screen and (max-width: 375px) {
+            .line-login2::after,
+            .line-login2::before {
+                width: 30%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="main-container flex mx-40 items-center h-dvh max-[1110px]:mx-10 max-[800px]:mx-2">
+        <a href="index.html" class="flex items-center gap-2 absolute right-0 top-4 mr-3">
+            <i class='bx bx-arrow-back text-3xl text-[var(--primary-color)]'></i> 
+            <span class="text-lg text-[var(--text-color)] max-[800px]:hidden">Kembali</span>
+        </a>
+        <section class="bg-[var(--neutral-color)] flex shadow-md rounded-3xl w-full">
+            <div class="w-1/2 flex flex-col gap-2 justify-center bg-[var(--secondary-color)] p-4 rounded-tl-3xl rounded-bl-3xl max-[650px]:hidden">
+                <i class='bx bxs-donate-heart text-center text-8xl text-[var(--neutral-color)]'></i>
+                <h1 class="text-5xl text-center font-semibold text-white">Rumah Peduli</h1>
+                <p class="text-center text-white">Bergabunglah dalam gerakan kebaikan donasi sekarang dan bantu wujudkan dunia yang lebih peduli, lebih adil, dan lebih penuh kasih.</p>
+            </div>
+            <form class="w-1/2 flex flex-col gap-4 p-4 max-[860px]:w-full loginForm" id="masuk">
+                <h1 class="text-5xl text-center font-semibold text-[var(--secondary-color)]">Masuk</h1>
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-1 w-full">
+                        <i class='bx bxs-user text-3xl text-[var(--secondary-color)]'></i>
+                        <input type="text" placeholder="Nama Pengguna" class="bg-white shadow-md w-full rounded-3xl p-2" id="username" required>
+                    </div>
+                    <div class="flex items-center gap-1 w-full">
+                        <i class='bx bxs-lock-alt text-3xl text-[var(--secondary-color)]'></i>
+                        <input type="password" placeholder="Kata Sandi" class="bg-white shadow-md w-full rounded-3xl p-2" id="password" required>
+                    </div>
+                    <button type="submit" class="p-2 bg-[var(--primary-color)] rounded-3xl text-[var(--neutral-color)] cursor-pointer">Masuk</button>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <p class="text-center">Belum punya akun? <button class="text-[var(--secondary-color)] cursor-pointer" id="btnDaftar">Daftar</button></p>
+                    <div class="line-login2 text-center relative">atau</div>
+                    <p class="text-center">Lanjutkan dengan media sosial</p>
+                    <div class="flex gap-10 justify-center">
+                        <a href="https://web.facebook.com/?locale=id_ID&_rdc=1&_rdr#"><i class='bx bxl-facebook text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://x.com/"><i class='bx bxl-twitter text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://www.google.co.id/?hl=id"><i class='bx bxl-google text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://www.linkedin.com/feed/"><i class='bx bxl-linkedin text-3xl text-[var(--secondary-color)]'></i></a>
+                    </div>
+                </div>
+            </form>
+
+            <form class="w-1/2 flex flex-col gap-4 p-4 max-[860px]:w-full signupForm" id="daftar" style="display: none;">
+                <h1 class="text-5xl text-center font-semibold text-[var(--secondary-color)]">Daftar</h1>
+                <div class="flex flex-col gap-4">
+                    <div class="flex gap-4 max-[400px]:flex-col">
+                        <div class="flex items-center gap-1 w-full">
+                            <i class='bx bxs-user text-3xl text-[var(--secondary-color)]'></i>
+                            <input type="text" placeholder="Nama Pengguna" class="bg-white shadow-md w-full rounded-3xl p-2" id="username-daftar" required>
+                        </div>
+                        <div class="flex items-center gap-1 w-full">
+                            <i class='bx bxs-lock-alt text-3xl text-[var(--secondary-color)]'></i>
+                            <input type="password" placeholder="Kata Sandi" class="bg-white shadow-md w-full rounded-3xl p-2" id="password-daftar" required>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 max-[400px]:flex-col">
+                        <div class="flex items-center gap-1 w-full">
+                            <i class='bx bxs-envelope text-3xl text-[var(--secondary-color)]'></i>
+                            <input type="email" placeholder="Email" class="bg-white shadow-md w-full rounded-3xl p-2" id="email-daftar" required>
+                        </div>
+                        <div class="flex items-center gap-1 w-full">
+                            <i class='bx bxs-phone text-3xl text-[var(--secondary-color)]'></i>
+                            <input type="number" placeholder="Telepon" class="bg-white shadow-md w-full rounded-3xl p-2" id="telepon-daftar" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="p-2 bg-[var(--primary-color)] rounded-3xl text-[var(--neutral-color)] cursor-pointer">Daftar</button>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <p class="text-center">Sudah ada akun? <button class="text-[var(--secondary-color)] cursor-pointer" id="btnMasuk">Masuk</button></p>
+                    <div class="line-login2 text-center relative">atau</div>
+                    <p class="text-center">Lanjutkan dengan media sosial</p>
+                    <div class="flex gap-10 justify-center">
+                        <a href="https://web.facebook.com/?locale=id_ID&_rdc=1&_rdr#"><i class='bx bxl-facebook text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://x.com/"><i class='bx bxl-twitter text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://www.google.co.id/?hl=id"><i class='bx bxl-google text-3xl text-[var(--secondary-color)]'></i></a>
+                        <a href="https://www.linkedin.com/feed/"><i class='bx bxl-linkedin text-3xl text-[var(--secondary-color)]'></i></a>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </section>
+
+
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- FANCYBOX LINK -->
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.umd.js"></script>
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.umd.js"></script>
+    <!-- JAVASCRIPT LINK -->
+    <script src="/src/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Galang Dana</title>
+    <link rel="icon" type="image/x-icon" href="/assets/Img/favicon.png">
+    <!-- TAILWIND LINK -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- TAILWIND COMMAND PROMPT -->
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+    <!-- BOXICONS LINK -->
+    <link rel="stylesheet" href="/assets/Boxicons v2.1.4/css/boxicons.min.css">
+    <!-- FANCYBOX LINK -->
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.css">
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.css">
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url(/assets/Poppins/Poppins-Regular.ttf);
+        }
+
+        :root {
+            --primary-color: #3ede88;
+            --secondary-color: #3ec9de;
+            --neutral-color: #f4f7f6;
+            --text-color: #676767;
+        }
+
+        .nav-link.show {
+            display: flex;
+            right: 0;
+            transition: all 0.3s ease-in-out;   
+        }
+
+        .title-line {
+            position: relative;
+        }
+
+        .title-line::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        input[type=number]::-webkit-outer-spin-button,
+        input[type=number]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .active {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <section class="main-container">
+        <section class="mx-96 flex flex-col gap-8 rounded-3xl max-[1260px]:mx-40 max-[870px]:mx-10 max-[600px]:mx-2">
+            <div class="bg-[var(--neutral-color)] p-4 shadow-md rounded-3xl fixed top-0 left-0 right-0 mx-96 flex justify-between max-[1260px]:mx-40 max-[870px]:mx-10 max-[600px]:mx-2">
+                <a href="galang_dana.html" class="flex items-center gap-1 px-4 py-2 bg-[var(--secondary-color)] w-fit rounded-3xl">
+                    <i class='bx bx-arrow-back text-3xl text-[var(--neutral-color)]'></i>
+                </a>
+
+                <button class="cursor-pointer py-2 px-4 bg-red-600 rounded-3xl text-[var(--neutral-color)]" id="btnBatal">Batalkan</button>
+            </div>
+            <div class="flex flex-col gap-10 bg-[var(--neutral-color)] p-4 rounded-3xl mt-26">
+                <div class="flex item-center justify-between">
+                    <button class="cursor-pointer active" id="btnDiajukan">Diajukan</button>
+                    <button class="cursor-pointer" id="btnProses">Proses</button>
+                    <button class="cursor-pointer" id="btnVerifikasi">Verifikasi</button>
+                </div>
+                <div class="flex flex-col gap-4" id="diajukan">
+                    <div class="flex gap-4 items-center max-[530px]:flex-col">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam2.jpg" alt="" class="w-80 rounded-3xl max-[530px]:w-full">
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h1 class="w-68 text-2xl max-[530px]:w-full">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</h1>
+                            <div class="flex justify-between">
+                                <button class="py-2 px-4 bg-orange-500 rounded-3xl w-fit cursor-pointer">Diajukan...</button>
+                                <a href="donasi.html" class="py-2 px-4 bg-red-500 text-[var(--neutral-color)] rounded-3xl">Alam</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p>
+                            Di suatu pagi yang mendung, desa kecil di pinggiran kota ini berubah menjadi lautan. Hujan yang turun tanpa henti selama berhari-hari menyebabkan sungai yang melintasi desa meluap, menenggelamkan rumah, jalanan, hingga sekolah. Warga tidak pernah menyangka bahwa pagi itu mereka harus bangun dan menyelamatkan hidup hanya dengan apa yang bisa mereka bawa dalam genggaman. Tegar, seorang ayah dua anak, berjalan perlahan di tengah derasnya banjir. Di punggungnya, satu karung berisi pakaian dan beras sisa yang masih bisa diselamatkan. Di sebelahnya, istrinya menggandeng tangan anak-anak mereka, mencoba menenangkan tangis meski hatinya sendiri bergetar hebat. Air sudah mencapai dada, namun langkah mereka tak berhenti. Mereka tahu, mereka harus menemukan tempat yang lebih tinggi sebelum malam tiba.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4" id="proses" style="display: none;">
+                    <div class="flex gap-4 items-center max-[530px]:flex-col">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam2.jpg" alt="" class="w-80 rounded-3xl max-[530px]:w-full">
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h1 class="w-68 text-2xl max-[530px]:w-full">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</h1>
+                            <div class="flex justify-between">
+                                <button class="py-2 px-4 bg-[var(--secondary-color)] rounded-3xl w-fit cursor-pointer">Memproses...</button>
+                                <a href="donasi.html" class="py-2 px-4 bg-red-500 text-[var(--neutral-color)] rounded-3xl">Alam</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p>
+                            Di suatu pagi yang mendung, desa kecil di pinggiran kota ini berubah menjadi lautan. Hujan yang turun tanpa henti selama berhari-hari menyebabkan sungai yang melintasi desa meluap, menenggelamkan rumah, jalanan, hingga sekolah. Warga tidak pernah menyangka bahwa pagi itu mereka harus bangun dan menyelamatkan hidup hanya dengan apa yang bisa mereka bawa dalam genggaman. Tegar, seorang ayah dua anak, berjalan perlahan di tengah derasnya banjir. Di punggungnya, satu karung berisi pakaian dan beras sisa yang masih bisa diselamatkan. Di sebelahnya, istrinya menggandeng tangan anak-anak mereka, mencoba menenangkan tangis meski hatinya sendiri bergetar hebat. Air sudah mencapai dada, namun langkah mereka tak berhenti. Mereka tahu, mereka harus menemukan tempat yang lebih tinggi sebelum malam tiba.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4" id="verifikasi" style="display: none;">
+                    <div class="flex gap-4 items-center max-[530px]:flex-col">
+                        <div>
+                            <img src="/assets/Img/Donasi/bencanaalam2.jpg" alt="" class="w-80 rounded-3xl max-[530px]:w-full">
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h1 class="w-68 text-2xl max-[530px]:w-full">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</h1>
+                            <div class="flex justify-between">
+                                <button class="py-2 px-4 bg-[var(--primary-color)] rounded-3xl w-fit cursor-pointer">Telah Diverifikasi...</button>
+                                <a href="donasi.html" class="py-2 px-4 bg-red-500 text-[var(--neutral-color)] rounded-3xl">Alam</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p>
+                            Di suatu pagi yang mendung, desa kecil di pinggiran kota ini berubah menjadi lautan. Hujan yang turun tanpa henti selama berhari-hari menyebabkan sungai yang melintasi desa meluap, menenggelamkan rumah, jalanan, hingga sekolah. Warga tidak pernah menyangka bahwa pagi itu mereka harus bangun dan menyelamatkan hidup hanya dengan apa yang bisa mereka bawa dalam genggaman. Tegar, seorang ayah dua anak, berjalan perlahan di tengah derasnya banjir. Di punggungnya, satu karung berisi pakaian dan beras sisa yang masih bisa diselamatkan. Di sebelahnya, istrinya menggandeng tangan anak-anak mereka, mencoba menenangkan tangis meski hatinya sendiri bergetar hebat. Air sudah mencapai dada, namun langkah mereka tak berhenti. Mereka tahu, mereka harus menemukan tempat yang lebih tinggi sebelum malam tiba.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4" id="kosong" style="display: none;">
+                    <div class="flex flex-col items-center">
+                        <div>
+                            <i class='bx bxs-message-alt-error text-[var(--secondary-color)] text-4xl'></i>
+                        </div>
+                        <div class="">
+                            <h1 class="text-2xl text-[var(--text-color)] text-center">Tidak Ada Aktivitas Untuk Saat Ini, Silahkan Ajukan Galangan Dana!</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center">
+                    <a href="galang_dana.html" class="py-2 px-4 bg-[var(--primary-color)] rounded-3xl">
+                        <i class='bx bx-plus text-2xl text-[var(--neutral-color)]'></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+
+
+
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- FANCYBOX LINK -->
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.umd.js"></script>
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.umd.js"></script>
+    <!-- JAVASCRIPT LINK -->
+    <script src="/src/js/script.js"></script>
+</body>
+</html>

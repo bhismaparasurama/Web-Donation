@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparansi</title>
+    <link rel="icon" type="image/x-icon" href="/assets/Img/favicon.png">
+    <!-- TAILWIND LINK -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- TAILWIND COMMAND PROMPT -->
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+    <!-- BOXICONS LINK -->
+    <link rel="stylesheet" href="/assets/Boxicons v2.1.4/css/boxicons.min.css">
+    <!-- FANCYBOX LINK -->
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.css">
+    <link rel="stylesheet" href="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.css">
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url(/assets/Poppins/Poppins-Regular.ttf);
+        }
+
+        :root {
+            --primary-color: #3ede88;
+            --secondary-color: #3ec9de;
+            --neutral-color: #f4f7f6;
+            --text-color: #676767;
+        }
+
+        .nav-link.show {
+            display: flex;
+            right: 0;
+            transition: all 0.3s ease-in-out;   
+        }
+
+        .nav-a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            height: 1.5px;
+            width: 100%;
+            background-color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-a:hover {
+            color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            z-index: -1;
+            transform: scaleX(0);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button:focus::before,
+        .nav-button:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-button:hover {
+            color: var(--neutral-color);
+            transition: .5s ease;
+        }
+
+        .nav-button1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            z-index: -1;
+            transform: scaleX(1);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button1:focus::before,
+        .nav-button1:hover::before {
+            transform: scaleX(0);
+        }
+
+        .nav-button1:hover {
+            color: #000;
+            transition: .5s ease;
+        }
+        .icon-sosial:hover .sosial-icon {
+            transform: translateY(-20px);
+            transition: all .3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <nav class="flex justify-between py-4 px-20 items-center fixed top-0 left-0 right-0 bg-[var(--neutral-color)] z-10 max-[668px]:px-4">
+        <div class="flex items-center gap-2">
+            <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            <h1 class="text-4xl font-bold max-[880px]:text-2xl">Rumah Peduli</h1>
+        </div>
+
+        <ul class="nav-link flex gap-20 items-center max-[1320px]:absolute max-[1320px]:top-20 max-[1320px]:bg-[var(--text-color)] max-[1320px]:flex max-[1320px]:flex-col max-[1320px]:w-96 max-[1320px]:p-4 max-[1320px]:text-[var(--neutral-color)] max-[1320px]:h-dvh max-[1320px]:-right-96 max-[880px]:top-16 max-[425px]:w-60" id="nav-menu">
+            <div class="nav-link flex gap-10 items-center max-[1320px]:flex-col">
+                <li><a href="index.html" class="text-xl nav-a relative">Beranda</a></li>
+                <li><a href="donasi.html" class="text-xl nav-a relative">Donasi</a></li>
+                <li><a href="tentang_kami.html" class="text-xl nav-a relative">Tentang Kami</a></li>
+                <li><a href="galang_dana.html" class="text-xl nav-a relative">Galang Dana</a></li>
+            </div>
+            <div class="flex gap-5 items-center max-[390px]:gap-2">
+                <a href="login.html" class="px-4 py-2 border-2 border-[var(--secondary-color)] flex items-center gap-1 rounded-3xl relative nav-button z-[1] overflow-hidden">
+                    Masuk <i class='bx bxs-user'></i>
+                </a>
+                <a href="pengaturan.html">
+                    <i class='bx bxs-user-circle text-3xl text-[var(--primary-color)]'></i>
+                </a>
+            </div>
+        </ul>
+
+        <div class="hidden max-[1320px]:block">
+            <i class='bx bx-menu text-3xl' onclick="toggleMenu()"></i>
+        </div>
+    </nav>
+
+    <section class="flex flex-col gap-4 px-20 pt-40 max-[990px]:px-2">
+        <div class="flex justify-between items-center bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+            <h1 class="text-2xl">Transparansi</h1>
+            <a href="tentang_kami.html" class="py-2 px-4 bg-[var(--secondary-color)] border-2 border-[var(--secondary-color)] hover:bg-transparent rounded-3xl text-white hover:text-black transition-all duration-200">Kembali</a>
+        </div>
+        <table class="bg-[var(--neutral-color)] shadow-md">
+            <thead>
+                <tr>
+                    <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm">Nama Akun Bank</th>
+                    <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[470px]:hidden">Tanggal</th>
+                    <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[630px]:hidden">Judul</th>
+                    <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Jumlah</th>
+                </tr>
+            </thead>
+            <tbody id="page1">
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">ANTY <br> <span>(Mandiri:########5987)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">19 Januari 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 40.000</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">SURYA <br> <span>(BRI:########6981)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">1 Maret 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Longsor Terjang Desa, Saatnya Kita Peduli!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 43.500</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">DENADI <br> <span>(BNI:########2341)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">9 April 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Tertimbun Longsor, Mari Selamatkan Harapan!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 1.239.900</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">SERUT <br> <span>(Mandiri:########6971)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">3 Februari 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Gempa Hancurkan Banyak Rumah, Ayo Bantu Mereka!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 400.000</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">DAYI <br> <span>(BCA:########4999)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">23 April 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Butuh Biaya Operasi, Selamatkan Nyawa Mereka!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 200.000</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">RAHMAT <br> <span>(Mandiri:########98723)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">3 Desember 2024</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Lansia Sakit Kritis, Uluranmu Sangat Berarti!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 560.000</td>
+                </tr>
+            </tbody>
+
+            <tbody id="page2" style="display: none;">
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">EHSAN <br> <span>(BNI:########8788)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">4 April 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Bantu Penyandang Disabilitas Hidup Lebih Layak!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 5.908.600</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">SURENAS <br> <span>(BCA:########1122)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">1 Agustus 2024</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Bantu Adik Kecil Ini Sembuh dari Tumor Ganas di Mata!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 490.500</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">DERMA <br> <span>(BRI:########3590)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">12 Mei 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Bantu Pak Abdul Pulih dari Cedera Parah</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 1.500.998</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">TELER <br> <span>(Mandiri:########8900)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">20 Oktober 2024</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Wajah Kakek Terluka Parah, Ayo Bantu Pengobatannya!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 239.500</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">CEKUH <br> <span>(BCA:########2341)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">3 Maret 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Anak Ini Butuh Operasi Tulang, Bantuanmu Sangat Dibutuhkan!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 561.300</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border-b-2 border-[var(--text-color)]">KOPLAH <br> <span>(Mandiri:########2222)</span> </td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">1 Januari 2025</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Bayi Lahir Prematur, Mari Bantu Hidupnya Bertahan!</td>
+                    <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 9.582.745</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="flex justify-center gap-4">
+            <button class="cursor-pointer" id="pagePrevious" style="display: none;">
+                <i class='bx bx-left-arrow-circle p-4 bg-[var(--secondary-color)] rounded-[50%] text-xl text-[var(--neutral-color)]'></i>
+            </button>
+            <button class="cursor-pointer" id="pageNext">
+                <i class='bx bx-right-arrow-circle p-4 bg-[var(--secondary-color)] rounded-[50%] text-xl text-[var(--neutral-color)]'></i>
+            </button>
+        </div>
+    </section>
+
+
+
+    <!-- FOOTER SECTION -->
+    <footer class="mt-20 bg-[var(--neutral-color)] px-20 py-10 flex justify-around items-center max-[1040px]:px-4 max-[1040px]:py-2 max-[914px]:flex-col max-[914px]:gap-4 max-[914px]:items-center max-[370px]:px-0">
+        <div class="flex-col gap-2 w-96 max-[914px]:w-full max-[914px]:text-center">
+            <div class="flex items-center gap-2 max-[914px]:justify-center">
+                <h1 class="text-5xl font-bold max-[1173px]:text-3xl">Rumah Peduli</h1>
+                <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            </div>
+        </div>
+        <ul class="flex items-center gap-8 max-[1173px]:gap-4">
+            <li><a href="index.html" class="text-xl nav-a relative max-[1180px]:text-sm">Beranda</a></li>
+            <li><a href="donasi.html" class="text-xl nav-a relative max-[1180px]:text-sm">Donasi</a></li>
+            <li><a href="tentang_kami.html" class="text-xl nav-a relative max-[1180px]:text-sm">Tentang Kami</a></li>
+            <li><a href="galang_dana.html" class="text-xl nav-a relative max-[1180px]:text-sm">Galang Dana</a></li>
+        </ul>
+        <div class="flex gap-4 items-center">
+            <a href="https://www.instagram.com/" class="icon-sosial"><i class='bx bxl-instagram-alt text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.linkedin.com/" class="icon-sosial"><i class='bx bxl-linkedin-square text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.youtube.com/" class="icon-sosial"><i class='bx bxl-youtube text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="https://www.tiktok.com/id-ID/" class="icon-sosial"><i class='bx bxl-tiktok text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+        </div>
+    </footer>
+
+
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- FANCYBOX LINK -->
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.umd.js"></script>
+    <script src="/assets/Fancybox v5.0.36/dist/carousel/carousel.autoplay.umd.js"></script>
+    <!-- SWIPEER JS LINK -->
+    <script src="/assets/Swiperjs v11.1.5/swiper-bundle.min.js"></script>
+    <!-- JAVASCRIPT LINK -->
+    <script src="/src/js/script.js"></script>
+</body>
+</html>

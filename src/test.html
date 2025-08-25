@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coba Tailwind</title>
+    <link href="./output.css" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<style>
+    .welcome {
+        max-width: 1000px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+    
+    .welcome-img {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .tentangkami {
+        max-width: 1000px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+    
+    .header {
+        margin-bottom: 50px;
+    }
+    
+    .header h1 {
+        color: black;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    
+    .header h2 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+        text-align: center;
+        background-color: #f0f0f0;
+        padding: 20px;
+    }
+    
+    .bagian {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .isi {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        border: 1px solid #dcdcdc;
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .isi img {
+        height: 60px;
+    }
+    
+    .isi h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #333;
+    }
+    
+    .isi p {
+        font-size: 1rem;
+        color: #666;
+        line-height: 1.5;
+    }
+    
+    .cara_bekerja {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0px 250px;
+    }
+    
+    .cara_img {
+        width: 400px;
+        height: auto;
+        border-radius: 10px;
+        transition: transform 0.3s;
+    }
+    
+    .cara_img:hover {
+        transform: scale(1.05);
+    }
+    
+    .cara_isi {
+        max-width: 500px;
+        margin-left: 20px;
+    }
+    
+    .cara_isi h1 {
+        color: #333;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .bekerja {
+        list-style-type: none;
+        padding-left: 0;
+        margin-top: 10px;
+        color: #555;
+    }
+    
+    .bekerja li {
+        margin-bottom: 8px;
+        padding: 10px 15px;
+        border: 2px solid #2c5030;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+        transition: background-color 0.3s;
+    }
+    
+    .bekerja li:hover {
+        background-color: #e0e0e0;
+    }
+    
+    .judul_cara {
+        text-align: center;
+        margin-bottom: 50px;
+        margin-top: 50px;
+        font-size: 2rem;
+    }
+    
+    .cara_tombol {
+        margin-top: 10px;
+        display: inline-block;
+        text-decoration: none;
+        color: black;
+        background-color: greenyellow;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: 1px solid black;
+    }
+    
+    .lihat {
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1000px;
+        margin: auto;
+        margin-top: 20px;
+        border: 1px solid #dcdcdc;
+    }
+    
+    .lihat p {
+        margin: 0;
+        font-size: 14px;
+        color: #2c3e50;
+    }
+    
+    .lihat a {
+        background-color: #3da6f6;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+    
+    .disupport {
+        background-color: #f4fbff;
+        text-align: center;
+        max-width: 1000px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+    
+    .disupport h2 {
+        color: #004d80;
+        margin: 40px;
+        font-weight: 600;
+    }
+    
+    .support {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .support_isi {
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        height: 120px;
+        margin-top: 10px;
+    }
+    
+    .support_isi img {
+        max-width: 100%;
+        max-height: 80px;
+        object-fit: contain;
+    }
+    
+    .Transparans {
+        background-color: #f7fafd;
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        margin-top: 20px;
+    }
+    
+    .Transparans table {
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .Transparans thead {
+        background-color: #f2f2f2;
+    }
+    
+    .Transparans th,
+    td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .Transparans th {
+        font-weight: bold;
+        color: #333333;
+    }
+    
+    .Transparans td span {
+        display: block;
+        font-size: 0.9em;
+        color: #777777;
+    }
+</style>
+
+<body>
+    <!--Welcome-->
+    <div class="welcome">
+        <div class="welcome-img">
+            <img src="about.png" alt="">
+        </div>
+    </div>
+    <!--Tentang Kami-->
+    <div class="tentangkami">
+        <div class="bagian">
+            <div class="isi">
+                <img src="1.png" alt="" />
+                <h3>Aman & Percaya</h3>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </div>
+            <div class="bagian">
+                <div class="isi">
+                    <img src="2.png" alt="" />
+                    <h3>Aman & Percaya</h3>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+            </div>
+            <div class="bagian">
+                <div class="isi">
+                    <img src="3.png" alt="" />
+                    <h3>Aman & Percaya</h3>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+            </div>
+            <div class="bagian">
+                <div class="isi">
+                    <img src="4.png" alt="" />
+                    <h3>Aman & Percaya</h3>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Cara Bekerja-->
+    <h1 class="judul_cara"> Bagaimana Cara Kami Bekerja</h1>
+    <div class="cara_bekerja">
+        <div class="cara_img ">
+            <img src="11.png" alt=" ">
+        </div>
+        <div class="cara_isi ">
+            <h1>Rumah Donasi</h1>
+            <p>Rumah Peduli adalah platform donasi yang hadir untuk menjembatani kebaikan hati Anda dengan mereka yang membutuhkan. Kami percaya bahwa setiap uluran tangan, sekecil apapun, mampu membawa harapan dan perubahan besar bagi sesama.</p>
+            <ol class="bekerja ">
+                <li>Lorem, ipsum.</li>
+                <li>Lorem, ipsum.</li>
+                <li>Lorem, ipsum.</li>
+                <li>Lorem, ipsum.</li>
+            </ol>
+            <div class="cara_tombol ">
+                <a href="# ">Lanjut</a>
+            </div>
+        </div>
+    </div>
+
+    <!--Lihat Transparans-->
+    <div class="lihat">
+        <h3>Lihat pencairan dana yangg telah diberikan</h3>
+        <a href="">Transparans</a>
+    </div>
+
+    <!--Disupport oleh-->
+    <div class="disupport">
+        <h2>Para Mitra yang Telah Berkontribusi dalam <br>Membentuk Indonesia yang Lebih Baik</h2>
+        <div class="support">
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+            <div class="support_isi"><img src="wkwk.png" alt="Gopay"></div>
+        </div>
+    </div>
+    <!-- Transparans-->
+    <div class="Transparans">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Nama Pasien</th>
+                    <th>Nama Akun Bank</th>
+                    <th>Jumlah</th>
+                    <th>Keperluan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>20 April 2025</td>
+                    <td>Bantu Dimas Lawan Kelumpuhan Kaki!</td>
+                    <td>RIZKY MAULANA<br><span>(BRI: #########4721)</span></td>
+                    <td>Rp 315.000</td>
+                    <td>Biaya rawat jalan dan fisioterapi</td>
+                </tr>
+                <tr>
+                    <td>19 April 2025</td>
+                    <td>Bantu Nanda Pulih dari Cedera Kepala!</td>
+                    <td>DEWI NURUL A<br><span>(Mandiri: #########9023)</span></td>
+                    <td>Rp 145.000</td>
+                    <td>Beli obat anti kejang dan pereda nyeri</td>
+                </tr>
+                <tr>
+                    <td>18 April 2025</td>
+                    <td>Operasi Jantung untuk Ibu Kurnia</td>
+                    <td>KURNIAWATI<br><span>(BCA: ######7452)</span></td>
+                    <td>Rp 220.300</td>
+                    <td>Bayar kontrol jantung dan vitamin pasca operasi</td>
+                </tr>
+                <tr>
+                    <td>17 April 2025</td>
+                    <td>Bantu Galuh Sembuh dari Kelainan Tulang!</td>
+                    <td>FAJAR SETIAWAN<br><span>(BSI: ######2280)</span></td>
+                    <td>Rp 7.130.000</td>
+                    <td>
+                        Pembelian alat penyangga tulang, Alat ini diperlukan sebelum operasi dilakukan.
+                    </td>
+                </tr>
+                <tr>
+                    <td>16 April 2025</td>
+                    <td>Donasi Untuk Terapi Anak Berkebutuhan Khusus</td>
+                    <td>NADIA MEISYA<br><span>(SEABANK: ########8832)</span></td>
+                    <td>Rp 78.400</td>
+                    <td>Biaya transportasi ke tempat terapi mingguan</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami</title>
+    <!-- TAILWIND LINK -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- TAILWIND COMMAND PROMPT -->
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+    <!-- BOXICONS LINK -->
+    <link rel="stylesheet" href="/assets/Boxicons v2.1.4/css/boxicons.min.css">
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- SWIPER JS LINK -->
+    <link rel="stylesheet" href="/assets/Swiperjs v11.1.5/swiper-bundle.min.css">
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url(/assets/Poppins/Poppins-Regular.ttf);
+        }
+
+        :root {
+            --primary-color: #  ;
+            --secondary-color: #3ec9de;
+            --neutral-color: #f4f7f6;
+            --text-color: #676767;
+        }
+
+        .nav-link.show {
+            display: flex;
+            right: 0;
+            transition: all 0.3s ease-in-out;   
+        }
+
+        .nav-a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            height: 1.5px;
+            width: 100%;
+            background-color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-a:hover {
+            color: var(--secondary-color);
+            transition: all .3s ease;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            z-index: -1;
+            transform: scaleX(0);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button:focus::before,
+        .nav-button:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-button:hover {
+            color: var(--neutral-color);
+            transition: .5s ease;
+        }
+
+        .nav-button1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            z-index: -1;
+            transform: scaleX(1);
+            transition: transform .3s ease-in-out;
+            transform-origin: left;
+        }
+
+        .nav-button1:focus::before,
+        .nav-button1:hover::before {
+            transform: scaleX(0);
+        }
+
+        .nav-button1:hover {
+            color: #000;
+            transition: .5s ease;
+        }
+        .icon-sosial:hover .sosial-icon {
+            transform: translateY(-20px);
+            transition: all .3s ease-in-out;
+        }
+
+        .tentang-kami {
+            background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url(/assets/Img/TentangKami/landing-tentang.jpg);
+            background-position: center;
+            background-size: cover;
+            height: 20rem;
+        }
+
+        .slider-wrapper .swiper-pagination-bullet {
+            background: var(--primary-color);
+            height: 15px;
+            width: 15px;
+        }
+
+        .slider-wrapper .swiper-slide-button {
+            color: var(--text-color);
+            margin-top: -40px;
+            transition: .2s ease-in-out;
+        }
+
+        .slider-wrapper .swiper-slide-button:hover {
+            color: var(--secondary-color);
+        }
+
+        @media screen and (max-width: 860px) {
+            .slider-wrapper .swiper-slide-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <nav class="flex justify-between py-4 px-20 items-center fixed top-0 left-0 right-0 bg-[var(--neutral-color)] z-10 max-[668px]:px-4">
+        <div class="flex items-center gap-2">
+            <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            <h1 class="text-4xl font-bold max-[880px]:text-2xl">Rumah Peduli</h1>
+        </div>
+
+        <ul class="nav-link flex gap-20 items-center max-[1320px]:absolute max-[1320px]:top-20 max-[1320px]:bg-[var(--text-color)] max-[1320px]:flex max-[1320px]:flex-col max-[1320px]:w-96 max-[1320px]:p-4 max-[1320px]:text-[var(--neutral-color)] max-[1320px]:h-dvh max-[1320px]:-right-96 max-[880px]:top-16 max-[425px]:w-60" id="nav-menu">
+            <div class="nav-link flex gap-10 items-center max-[1320px]:flex-col">
+                <li><a href="index.html" class="text-xl nav-a relative">Home</a></li>
+                <li><a href="donasi.html" class="text-xl nav-a relative">Donasi</a></li>
+                <li><a href="#" class="text-xl nav-a relative">Tentang Kami</a></li>
+                <li><a href="galang_dana.html" class="text-xl nav-a relative">Galang Dana</a></li>
+            </div>
+            <div class="flex gap-5 items-center max-[390px]:gap-2">
+                <a href="login.html" class="px-4 py-2 border-2 border-[var(--secondary-color)] flex items-center gap-1 rounded-3xl relative nav-button z-[1] overflow-hidden">
+                    Masuk <i class='bx bxs-user'></i>
+                </a>
+                <a href="login.html" class="px-4 py-2 border-2 border-[var(--primary-color)] flex items-center gap-1 rounded-3xl relative nav-button1 z-[1] overflow-hidden text-[var(--neutral-color)]">
+                    Daftar <i class='bx bxs-user-plus text-2xl'></i>
+                </a>
+            </div>
+        </ul>
+
+        <div class="hidden max-[1320px]:block">
+            <i class='bx bx-menu text-3xl' onclick="toggleMenu()"></i>
+        </div>
+    </nav>
+
+
+
+    <!-- SECTION MAIN CONTAINER -->
+    <section class="main-container">
+        <!-- LANDING PAGE SECTION -->
+        <section class="tentang-kami mt-20 flex flex-col gap-2 items-center px-40 justify-center max-[710px]:px-10 max-[450px]:px-2 max-[890px]:mt-16">
+            <h1 class="text-8xl font-bold text-[var(--neutral-color)] max-[800px]:text-4xl">Tentang Kami</h1>
+        </section>
+
+        <section class="flex py-20 px-20 max-[1200px]:px-2 max-[920px]:flex-col bg-[var(--neutral-color)] mt-20 shadow-md">
+            <div class="flex items-center  rounded-3xl p-4 max-[920px]:justify-center max-[600px]:flex-col bg-gradient-to-r from-[#3edbf0] to-[#1e90a3]">
+                <div class="w-96 flex flex-col gap-2 max-[600px]:items-center max-[425px]:w-full">
+                    <h1 class="text-3xl font-semibold text-[var(--primary-color)]">Donasi</h1>
+                    <p class="max-[600px]:text-center">Bersama, kita bisa bantu mereka yang membutuhkan. Temukan kampanye yang menyentuh hati dan mulai berdonasi hari ini.</p>
+                    <a href="donasi.html" class="py-2 px-4 bg-[var(--secondary-color)] w-fit rounded-3xl text-[var(--neutral-color)] border-2 border-[var(--secondary-color)] hover:bg-transparent transition-all duration-300 hover:text-black">Donasi Sekarang</a>
+                </div>
+                <div>
+                    <img src="/assets/Img/TentangKami/donasi.png" alt="" class="w-96">
+                </div>
+            </div>
+            <div class="flex items-center  rounded-3xl p-4 max-[920px]:justify-center max-[600px]:flex-col bg-gradient-to-r from-[#34e89e] to-[#0f9b8e]">
+                <div class="w-96 flex flex-col gap-3 max-[600px]:items-center max-[425px]:w-full">
+                    <h1 class="text-3xl font-semibold text-[var(--neutral-color)]">Galang Dana</h1>
+                    <p class="max-[600px]:text-center">Kami percaya setiap orang berhak mendapatkan kesempatan untuk bangkit. Galang dana sekarang, dan biarkan orang-orang baik ikut membantu.</p>
+                    <a href="galang_dana.html" class="py-2 px-4 bg-[rgb(15,155,142)] w-fit rounded-3xl text-[var(--neutral-color)] border- border-[#0f9b8e] hover:bg-[rgba(15,155,142,0.7)] transition-all duration-300">Galang Dana</a>
+                </div>
+                <div>
+                    <img src="/assets/Img/TentangKami/galang-dana.png" alt="" class="w-96">
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-col px-20 py-20 gap-8 max-[1200px]:px-2">
+            <div class="shadow-md flex rounded-3xl bg-[var(--neutral-color)] items-center max-[705px]:flex-col-reverse">
+                <div class="px-4">
+                    <img src="/assets/Img/TentangKami/bagaimana.png" alt="" class="max-[705px]:w-96">
+                </div>
+                <div class="p-4 flex flex-col max-[705px]:items-center">
+                    <div class="flex items-center gap-2 max-[400px]:flex-col">
+                        <i class="bx bxs-donate-heart text-7xl text-[var(--secondary-color)] max-[1200px]:text-4xl max-[950px]:text-2xl max-[705px]:text-4xl max-[520px]:text-2xl"></i>
+                        <h1 class="text-5xl font-semibold text-[var(--primary-color)] max-[1200px]:text-3xl max-[950px]:text-xl max-[705px]:text-3xl max-[520px]:text-xl max-[400px]:text-center">Bagaimana Cara Kami Bekerja ?</h1>
+                    </div>
+                    <p class="text-lg max-[950px]:text-[15px] max-[705px]:text-center max-[705px]:text-lg max-[520px]:text-[15px]">Di Rumah Peduli, kami percaya bahwa setiap kebaikan harus sampai dengan tepat sasaran. Untuk itu, kami merancang sistem kerja yang transparan dan terpercaya agar setiap proses donasi dan penggalangan dana berjalan dengan aman, efektif, dan berdampak nyata</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <div class="flex flex-col gap-2 w-80 bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+                    <i class="bx bxs-check-shield p-4 bg-[var(--secondary-color)] w-fit rounded-3xl text-[var(--neutral-color)] text-2xl"></i>
+                    <h1 class="text-[var(--primary-color)] text-2xl font-semibold">Verifikasi Kampanye</h1>
+                    <p class="text-[var(--text-color)]">Setiap penggalangan dana yang masuk akan melalui proses verifikasi oleh tim kami. Kami memastikan bahwa data dan tujuan penggalangan dana adalah valid, transparan, dan dapat dipertanggung jawabkan.</p>
+                </div>
+                <div class="flex flex-col gap-2 w-80 bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+                    <i class="bx bx-world p-4 bg-[var(--secondary-color)] w-fit rounded-3xl text-[var(--neutral-color)] text-2xl"></i>
+                    <h1 class="text-[var(--primary-color)] text-2xl font-semibold">Publikasi Di Platform</h1>
+                    <p class="text-[var(--text-color)]">Setelah proses verifikasi selesai, kampanye akan kami tampilkan di platform Rumah Peduli agar dapat diakses oleh ribuan calon donatur dari berbagai daerah. Setiap kampanye ditampilkan dengan detail</p>
+                </div>
+                <div class="flex flex-col gap-2 w-80 bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+                    <i class="bx bxs-wallet p-4 bg-[var(--secondary-color)] w-fit rounded-3xl text-[var(--neutral-color)] text-2xl"></i>
+                    <h1 class="text-[var(--primary-color)] text-2xl font-semibold">Pencairan Dana</h1>
+                    <p class="text-[var(--text-color)]">Dana yang terkumpul dapat dicairkan oleh penggalang dana sesuai kebijakan dan ketentuan kami, dengan tetap mengutamakan keadilan dan integritas penggunaan dana.</p>
+                </div>
+                <div class="flex flex-col gap-2 w-80 bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+                    <i class="bx bxs-happy-heart-eyes p-4 bg-[var(--secondary-color)] w-fit rounded-3xl text-[var(--neutral-color)] text-2xl"></i>
+                    <h1 class="text-[var(--primary-color)] text-2xl font-semibold">Verifikasi Kampanye</h1>
+                    <p class="text-[var(--text-color)]">Kami terus memantau dampak dari setiap kampanye. Kisah sukses dan hasil bantuan akan kami bagikan agar donatur tahu bahwa kontribusi mereka membawa perubahan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-col gap-8 px-20 max-[1400px]:px-2">
+            <div>
+                <h1 class="text-center text-4xl font-semibold max-[475px]:text-2xl">Apa Yang Mereka Katakan</h1>
+            </div>
+            
+            <div class="flex justify-center">
+                <div class="swiper">
+                    <div class="slider-wrapper overflow-hidden mx-10 mb-10 p-1 max-[860px]:mx-0">
+                        <div class="swiper-wrapper">
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi1.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Laura Masika</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Platform yang sangat lengkap dan fitur yang melimpah</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi2.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Santika</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Detail latar belakang yang sangat kompleks dan jelas</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi3.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Hebina</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">UI yang sangat enak dan nyaman untuk dipandang mata</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi4.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Mary Heni</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Metode pembayaran yang sangat beragam dan aman</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi5.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Jaya Sue</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Foto dokumentasi yang jelas dan keadaan yang sesuai</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi6.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Alianto</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Sangat banyak jenis donasi yang dapat dilihat oleh pengguna</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi7.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Ahmad</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Proses penggalanan dana yang cepat dan pastinya aman</p>
+                                </div>
+                            </div>
+                            <div class="bg-[var(--neutral-color)] rounded-3xl shadow-md flex gap-2 items-center p-4 swiper-slide select-none" style="display: flex; flex-direction: row;">
+                                <img src="/assets/Img/TentangKami/testi8.jpg" alt="" class="w-40 rounded-[50%] p-2 border-2 border-[var(--secondary-color)] max-[425px]:w-20">
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex justify-between items-center">
+                                        <h1 class="text-2xl text-[var(--primary-color)] font-semibold">Habekona</h1>
+                                        <i class="bx bxs-quote-alt-left text-3xl text-[var(--secondary-color)]"></i>
+                                    </div>
+                                    <p class="text-lg text-[var(--text-color)]">Website yang sangat terpercaya hingga saat ini</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-slide-button swiper-button-prev"></div>
+                        <div class="swiper-slide-button swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="flex flex-col gap-4 px-20 py-20 max-[990px]:px-2">
+            <div class="flex justify-between items-center bg-[var(--neutral-color)] p-4 rounded-3xl shadow-md">
+                <h1 class="text-2xl">Transparansi</h1>
+                <a href="transparansi.html" class="py-2 px-4 bg-[var(--secondary-color)] border-2 border-[var(--secondary-color)] hover:bg-transparent rounded-3xl text-white hover:text-black transition-all duration-200">Lebih Lengkap</a>
+            </div>
+            <table class="bg-[var(--neutral-color)] shadow-md">
+                <thead>
+                    <tr>
+                        <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm">Nama Akun Bank</th>
+                        <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[470px]:hidden">Tanggal</th>
+                        <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[630px]:hidden">Judul</th>
+                        <th class="bg-[var(--primary-color)] text-[var(--neutral-color)] p-4 border-2 border-[var(--neutral-color)] text-xl max-[845px]:text-lg max-[500px]:text-sm max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="p-2 border-b-2 border-[var(--text-color)]">ANTY <br> <span>(Mandiri:########5987)</span> </td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">19 Januari 2025</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Banjir Rendam Pemukiman, Yuk Ulurkan Bantuan!</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 40.000</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border-b-2 border-[var(--text-color)]">SURYA <br> <span>(Mandiri:########6981)</span> </td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">1 Maret 2025</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Longsor Terjang Desa, Saatnya Kita Peduli!</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 43.500</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border-b-2 border-[var(--text-color)]">DENADI <br> <span>(Mandiri:########2341)</span> </td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">9 April 2024</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Tertimbun Longsor, Mari Selamatkan Harapan!</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 1.239.900</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border-b-2 border-[var(--text-color)]">SERUT <br> <span>(Mandiri:########6971)</span> </td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">3 Februari 2025</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Gempa Hancurkan Banyak Rumah, Ayo Bantu Mereka!</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 400.000</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border-b-2 border-[var(--text-color)]">DAYI <br> <span>(Mandiri:########4999)</span> </td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[470px]:hidden">23 Mei 2024</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[630px]:hidden">Butuh Biaya Operasi, Selamatkan Nyawa Mereka!</td>
+                        <td class="p-2 border-b-2 border-[var(--text-color)] max-[845px]:w-40 max-[440px]:w-32 max-[350px]:w-fit">Rp 200.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </section>
+
+
+
+
+
+    <!-- FOOTER SECTION -->
+    <footer class="mt-20 bg-[var(--neutral-color)] px-20 py-10 flex justify-around items-center max-[1040px]:px-4 max-[1040px]:py-2 max-[914px]:flex-col max-[914px]:gap-4 max-[914px]:items-center max-[370px]:px-0">
+        <div class="flex-col gap-2 w-96 max-[914px]:w-full max-[914px]:text-center">
+            <div class="flex items-center gap-2 max-[914px]:justify-center">
+                <h1 class="text-5xl font-bold max-[1173px]:text-3xl">Rumah Peduli</h1>
+                <i class='bx bxs-donate-heart text-5xl text-[var(--secondary-color)] max-[880px]:text-3xl'></i>
+            </div>
+            <div>
+                <p>Bergabunglah dalam gerakan kebaikan donasi sekarang dan bantu wujudkan dunia yang lebih peduli, lebih adil, dan lebih penuh kasih.</p>
+            </div>
+        </div>
+        <ul class="flex items-center gap-8 max-[1173px]:gap-4">
+            <li><a href="index.html" class="text-xl nav-a relative max-[1180px]:text-sm">Home</a></li>
+            <li><a href="donasi.html" class="text-xl nav-a relative max-[1180px]:text-sm">Donasi</a></li>
+            <li><a href="#" class="text-xl nav-a relative max-[1180px]:text-sm">Tentang Kami</a></li>
+            <li><a href="galang_dana.html" class="text-xl nav-a relative max-[1180px]:text-sm">Galang Dana</a></li>
+        </ul>
+        <div class="flex gap-4 items-center">
+            <a href="" class="icon-sosial"><i class='bx bxl-instagram-alt text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="" class="icon-sosial"><i class='bx bxl-linkedin-square text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="" class="icon-sosial"><i class='bx bxl-youtube text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+            <a href="" class="icon-sosial"><i class='bx bxl-tiktok text-4xl text-[var(--secondary-color)] max-[1180px]:text-2xl sosial-icon'></i></a>
+        </div>
+    </footer>
+    
+
+
+
+
+
+    <!-- JQUERY LINK -->
+    <script src="/assets/jQuery v3.7.1/jQuery 3.7.1.min.js"></script>
+    <!-- SWIPEER JS LINK -->
+    <script src="/assets/Swiperjs v11.1.5/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.slider-wrapper', {
+            loop: true,
+            grabCursor: true,
+            spaceBetween: 30,
+
+            // If we need pagination
+            pagination: {
+              el: '.swiper-pagination',
+              clickable: true,
+              dynamicBullets: true,
+            },
+        
+            // Navigation arrows
+            navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
+            },
+        
+            breakpoints: {
+                0: {
+                    slidesPerView: 1
+                },
+                775: {
+                    slidesPerView: 2
+                },
+                1245: {
+                    slidesPerView: 3
+                }
+            }
+  
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="shadow-md flex rounded-3xl bg-[var(--neutral-color)] items-center max-[705px]:flex-col-reverse">
+    <div class="px-4">
+        <img src="/assets/Img/TentangKami/bagaimana.png" alt="" class="max-[705px]:w-96">
+    </div>
+    <div class="p-4 flex flex-col max-[705px]:items-center">
+        <div class="flex items-center gap-2 max-[400px]:flex-col">
+            <i class="bx bxs-donate-heart text-7xl text-[var(--secondary-color)] max-[1200px]:text-4xl max-[950px]:text-2xl max-[705px]:text-4xl max-[520px]:text-2xl"></i>
+            <h1 class="text-5xl font-semibold text-[var(--primary-color)] max-[1200px]:text-3xl max-[950px]:text-xl max-[705px]:text-3xl max-[520px]:text-xl max-[400px]:text-center">Bagaimana Cara Kami Bekerja ?</h1>
+        </div>
+        <p class="text-lg max-[950px]:text-[15px] max-[705px]:text-center max-[705px]:text-lg max-[520px]:text-[15px]">Di Rumah Peduli, kami percaya bahwa setiap kebaikan harus sampai dengan tepat sasaran. Untuk itu, kami merancang sistem kerja yang transparan dan terpercaya agar setiap proses donasi dan penggalangan dana berjalan dengan aman, efektif, dan berdampak nyata</p>
+    </div>
+</div>
